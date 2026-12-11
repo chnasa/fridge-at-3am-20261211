@@ -12,7 +12,7 @@
 // the render is fully deterministic — two runs produce byte-identical PNGs.
 // Grader runs `node /bot/main.ts` (node22, no network, CWD=/, repo read-only
 // in /bot) and the program writes /output/entry.png (env MAKEFUN_OUTPUT_DIR,
-// fallback ./output).
+// fallback /output).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
@@ -629,7 +629,7 @@ function encodePNG(): Buffer {
 function main(): void {
   drawScene();
   const png = encodePNG();
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? './output';
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/entry.png`, png);
   console.log(`wrote ${outDir}/entry.png (${png.length} bytes, ${W}x${H})`);
